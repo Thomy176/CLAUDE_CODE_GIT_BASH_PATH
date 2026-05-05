@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NearBy — Descubrí comercios cerca tuyo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="map"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-7-7.6-7-12a7 7 0 0 1 14 0c0 4.4-7 12-7 12z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>NearBy</h1>
+                <p>Comercios cerca tuyo</p>
+            </div>
+        </div>
+
+        <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search" type="text" placeholder="Buscar dirección o lugar..." autocomplete="off" />
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-handle"></div>
+
+        <div class="sidebar-header">
+            <h2 id="resultsTitle">Comercios cercanos</h2>
+            <span class="badge" id="resultsCount">0</span>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="chip active" data-category="all">
+                <span class="chip-ico">🏙️</span> Todo
+            </button>
+            <button class="chip" data-category="restaurant">
+                <span class="chip-ico">🍽️</span> Restaurantes
+            </button>
+            <button class="chip" data-category="cafe">
+                <span class="chip-ico">☕</span> Cafés
+            </button>
+            <button class="chip" data-category="supermarket">
+                <span class="chip-ico">🛒</span> Súper
+            </button>
+            <button class="chip" data-category="pharmacy">
+                <span class="chip-ico">💊</span> Farmacia
+            </button>
+            <button class="chip" data-category="bakery">
+                <span class="chip-ico">🥐</span> Panadería
+            </button>
+            <button class="chip" data-category="bar">
+                <span class="chip-ico">🍺</span> Bares
+            </button>
+            <button class="chip" data-category="atm">
+                <span class="chip-ico">🏧</span> Cajeros
+            </button>
+            <button class="chip" data-category="fuel">
+                <span class="chip-ico">⛽</span> Estación
+            </button>
+            <button class="chip" data-category="clothes">
+                <span class="chip-ico">👕</span> Ropa
+            </button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-ico">📍</div>
+                <h3>Encontrá tu ubicación</h3>
+                <p>Tocá el botón de ubicación para descubrir los comercios más cercanos.</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="fab-stack">
+        <button class="fab fab-secondary" id="zoomIn" title="Acercar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </button>
+        <button class="fab fab-secondary" id="zoomOut" title="Alejar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+            </svg>
+        </button>
+        <button class="fab fab-primary" id="locate" title="Mi ubicación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+        </button>
+    </div>
+
+    <button class="sidebar-toggle" id="sidebarToggle" title="Ver lista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+        <span id="toggleLabel">Lista</span>
+    </button>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
